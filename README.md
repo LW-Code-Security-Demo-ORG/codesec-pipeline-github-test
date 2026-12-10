@@ -12,3 +12,5 @@ This repository contains intentional security violations for testing Lacework Co
 - `secret/yaml/` — YAML with hardcoded secrets (API keys, tokens, private keys)
 - `license/` — License compliance test data (GPL, AGPL, LGPL packages)
 - `.lacework/codesec.yaml` — Scan configuration (all scan types enabled)
+
+<!-- trigger test-scan-001 -->
