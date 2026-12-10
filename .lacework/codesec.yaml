@@ -12,6 +12,6 @@ default:
         enabled: true
         any:
           - attribute: severity
-            value: critical
+            value: low
             operator: '>'
-            threshold: 999
+            threshold: 0
