@@ -70,17 +70,16 @@ resource "aws_instance" "my_instance" {
   }
 }
 
-// VIOLATION: Policy ID: lacework-iac-azure-secrets-1
-// VIOLATION: Title: Azure Key Vault secrets should have an expiration date configured
-// VIOLATION: Severity: Medium
+// VIOLATION: This resource triggers a CRITICAL severity IaC violation
+// VIOLATION: Policy ID: lacework-iac-aws-security-2
+// VIOLATION: Title: Security group rule opens SSH to the entire internet
+// VIOLATION: Severity: Critical
 // VIOLATION: Compliance: None
-
-// VIOLATION: Policy ID: lacework-iac-azure-security-28
-// VIOLATION: Title: Ensure Key Vault Secrets Have Content Type Defined
-// VIOLATION: Severity: Low
-// VIOLATION: Compliance: None
-resource "azurerm_key_vault_secret" "secret_example_0" {
-  name         = "secret_with_expiration_0"
-  key_vault_id = azurerm_key_vault.example_key_vault.id
-  value        = "secret_password_0"
+resource "aws_security_group_rule" "ssh_open_critical" {
+  type              = "ingress"
+  from_port         = 22
+  to_port           = 22
+  protocol          = "tcp"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.my_security_group.id
 }
