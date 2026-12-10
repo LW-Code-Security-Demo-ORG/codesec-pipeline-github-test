@@ -1,0 +1,17 @@
+default:
+  sca:
+    enabled: true
+    scan:
+      licenseDetection: true
+      secret: true
+      sast: true
+  iac:
+    enabled: true
+    scan:
+      exitConditions:
+        enabled: true
+        any:
+          - attribute: severity
+            value: critical
+            operator: '>'
+            threshold: 999
